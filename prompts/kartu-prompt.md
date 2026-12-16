@@ -22,27 +22,33 @@ Cukup menonton. Prompt yang dipakai speaker ditampilkan di layar.
 | Claude | Settings → Privacy → matikan **Help improve Claude** |
 | Copilot | github.com → Settings → Copilot → **Privacy** |
 
-**Langkah 1 — pilih persona**
+**Langkah 1: baca studi kasus, pilih persona**
 
-| Persona | Pertanyaan besarnya |
-|---|---|
-| **Owner** | Cabang & bulan mana yang paling menguntungkan? Margin aman? |
-| **Marketing** | Produk apa yang naik/turun? Produk baru laku? Promo apa yang masuk akal? |
-| **Operasional** | Jam & hari apa paling ramai? Cabang mana paling sibuk? |
+Buka [`studi-kasus.pdf`](../studi-kasus.pdf) di root repo (situasi, profil Kopi Kawi, data, definisi KPI, dan tugas untuk rapat). Pilih 1 persona: **Owner**, **Marketing**, atau **Operasional**.
 
-**Langkah 2 — buat dashboard (1 prompt)**
+**Langkah 2: isi formulir, buat dashboard (1 prompt)**
+
+Isi dulu 3 bagian `[dalam kurung]`, baru kirim. Contoh pertanyaan bisnis dan keputusan ada di tabel persona `studi-kasus.pdf`; boleh pakai kata-katamu sendiri.
 ```
-Pakai skill dashboard-builder. Buat dashboard untuk persona [Owner/Marketing/Operasional]:
-3 KPI card, 2 grafik, 1 tabel, 1 filter. Simpan di folder dashboard/.
+Pakai skill dashboard-builder.
+Persona: [Owner / Marketing / Operasional]
+Pertanyaan bisnis yang ingin dijawab dashboard ini: [...]
+Keputusan yang akan saya usulkan di rapat: [...]
+Buat dashboard yang membantu menjawab pertanyaan itu: 3 KPI card, 2 grafik, 1 tabel,
+1 filter. Simpan di folder dashboard/ dan jelaskan singkat kenapa memilih isi tersebut.
 ```
+Contoh isian (Marketing): *Pertanyaan bisnis:* produk apa yang penjualannya naik beberapa bulan terakhir? *Keputusan:* produk mana yang dipromosikan di awal 2027.
+
 Buka file `dashboard/dashboard-[persona].html` dengan double-click.
 
-**Langkah 3 — iterasi (pilih 1–2)**
+**Langkah 3: iterasi ke arah pertanyaanmu (pilih 1–2)**
 ```
-Ganti grafik kedua menjadi [pendapatan per kategori / transaksi per jam / ...].
+Dashboard ini belum menjawab "[pertanyaanmu]". Ubah 1 grafik atau tabel supaya
+pertanyaan itu terjawab lebih jelas.
 ```
 ```
-Tambahkan filter [bulan / kategori / kanal] dan 1 KPI [produk terlaris / jam tersibuk / ...].
+Tambahkan filter [bulan / cabang / kategori / kanal] supaya saya bisa membandingkan
+[apa yang ingin dibandingkan].
 ```
 
 **Jalur cadangan**
@@ -54,9 +60,12 @@ Tambahkan filter [bulan / kategori / kanal] dan 1 KPI [produk terlaris / jam ter
 
 Prompt Claude web:
 ```
-Pakai skill dashboard-builder dengan file clean_data.csv yang saya unggah. Buat dashboard
-untuk persona [Owner/Marketing/Operasional]: 3 KPI card, 2 grafik, 1 tabel, 1 filter.
-Jadikan 1 file HTML mandiri yang bisa saya unduh.
+Pakai skill dashboard-builder dengan file clean_data.csv yang saya unggah.
+Persona: [Owner / Marketing / Operasional]
+Pertanyaan bisnis yang ingin dijawab dashboard ini: [...]
+Keputusan yang akan saya usulkan di rapat: [...]
+Buat dashboard yang membantu menjawab pertanyaan itu: 3 KPI card, 2 grafik, 1 tabel,
+1 filter. Jadikan 1 file HTML mandiri yang bisa saya unduh.
 ```
 
 ---

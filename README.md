@@ -39,6 +39,7 @@ Hands-on tidak butuh Python atau Node.js — cukup agent dan browser.
 | `.github/skills/`, `.claude/skills/` | Salinan identik Skill untuk Copilot dan Claude Code |
 | `skills-zip/` | Skill dalam bentuk ZIP untuk diunggah ke Claude web |
 | `dashboard/` | Tempat dashboard buatanmu (+ `contoh-owner.html`) |
+| `studi-kasus.pdf` | Studi kasus hands-on Sesi 6: Rapat Rencana 2027 Kopi Kawi |
 | `prompts/kartu-prompt.md` | Prompt siap salin per sesi |
 | `bonus/mcp-sqlite.md` | Bonus di rumah: agent bertanya langsung ke database lewat MCP |
 | `demo/hook-backup.html` | Dashboard cadangan untuk demo speaker |
