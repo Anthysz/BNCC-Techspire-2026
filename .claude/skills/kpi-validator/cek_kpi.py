@@ -16,7 +16,10 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-TOLERANSI = 0.01  # selisih relatif yang masih dianggap sama (1%)
+# Selisih yang masih dianggap sama = hanya pembulatan (mis. "Rp 100,8 jt"). Jangan dilonggarkan:
+# keputusan pembersihan yang berbeda (mis. qty kosong diisi 1) hanya menggeser total ±0,5%.
+TOLERANSI = {"margin": 0.006}   # margin: selisih absolut 0,6 poin (boleh tulis "66%")
+TOLERANSI_DEFAULT = 0.002       # lainnya: selisih relatif 0,2%
 LABEL = {
     "pendapatan": "Total pendapatan", "transaksi": "Jumlah transaksi", "aov": "AOV",
     "laba_kotor": "Laba kotor", "margin": "Margin kotor", "qty": "Item terjual",
@@ -72,8 +75,24 @@ def angka_naif(folder):
             seen.add(k)
             unik.append(r)
     pend_unik = sum(int(r["qty"]) * harga[r["id_produk"]] for r in unik if r["qty"].strip())
-    return {"baris": len(trx), "duplikat": len(trx) - len(unik), "pendapatan_dengan_duplikat": pend,
+    pend_q1 = sum((int(r["qty"]) if r["qty"].strip() else 1) * harga[r["id_produk"]] for r in unik)
+    qty_maks = max(int(r["qty"]) for r in unik if r["qty"].strip())
+    master = [c["nama_cabang"] for c in baca(folder / "cabang.csv")] if (folder / "cabang.csv").exists() else []
+
+    def cabang_resmi(nama):
+        n = nama.strip().lower()
+        return next((m for m in master if n == m.lower() or n.startswith(m.lower() + " ")), nama.strip())
+
+    ekstra_maks = defaultdict(int)  # tambahan pendapatan per cabang jika semua qty kosong = qty_maks
+    for r in unik:
+        if not r["qty"].strip():
+            ekstra_maks[cabang_resmi(r["cabang"])] += qty_maks * harga[r["id_produk"]]
+    return {"qty_maks": qty_maks, "pendapatan_qty_kosong_maks": pend_unik + sum(ekstra_maks.values()),
+            "ekstra_maks_per_cabang": dict(ekstra_maks),
+"baris": len(trx), "duplikat": len(trx) - len(unik), "pendapatan_dengan_duplikat": pend,
             "pendapatan_tanpa_duplikat": pend_unik, "aov_per_baris": pend / len(trx),
+            "qty_kosong": sum(1 for r in unik if not r["qty"].strip()), "pendapatan_qty_kosong_1": pend_q1,
+            "transaksi_qty_kosong_1": len({r["id_transaksi"] for r in unik}),
             "nama_cabang_mentah": len({r["cabang"] for r in trx})}
 
 
@@ -122,6 +141,17 @@ def mode_bersih(path, args):
         for g in urut:
             x = kpi(grup[g])
             print(f"| {g} | {rp(x['pendapatan'])} | {x['transaksi']} | {rp(x['aov'])} | {x['margin'] * 100:.1f}% |")
+        if dim == "cabang" and len(grup) > 1:
+            print("\n## Membandingkan cabang: pakai per bulan aktif (cabang baru tidak adil dibandingkan dari total)")
+            print("| cabang | data mulai | bulan aktif | pendapatan per bulan aktif |\n|---|---|---:|---:|")
+            per_bulan = {g: kpi(grup[g])["pendapatan"] / len({r["bulan"] for r in grup[g]}) for g in grup}
+            for g in sorted(grup, key=lambda g: -per_bulan[g]):
+                print(f"| {g} | {pertama[g]} | {len({r['bulan'] for r in grup[g]})} | {rp(per_bulan[g])} |")
+            terendah_total = min(grup, key=lambda g: kpi(grup[g])["pendapatan"])
+            terendah_bulan = min(per_bulan, key=per_bulan.get)
+            if terendah_total != terendah_bulan:
+                print(f"- ⚠ Terendah dari total = {terendah_total}, tetapi terendah per bulan aktif = "
+                      f"{terendah_bulan}. Kesimpulan 'cabang terlemah' harus memakai per bulan aktif.")
 
     print("\n## Sanity check")
     cek = []
@@ -153,6 +183,32 @@ def mode_bersih(path, args):
               f"({n['duplikat']} baris duplikat di data/transaksi.csv)")
         print(f"- AOV per baris dari data mentah: {rp(n['aov_per_baris'])}")
         print(f"- Jumlah 'cabang' jika nama tidak dinormalisasi: {n['nama_cabang_mentah']}")
+        print(f"- Pendapatan jika {n['qty_kosong']} baris qty kosong DIISI 1 (bukan dibuang): "
+              f"{rp(n['pendapatan_qty_kosong_1'])}, {n['transaksi_qty_kosong_1']} transaksi. Aturan resmi: dibuang.")
+
+    if mentah and not args.cabang and not args.bulan and n["qty_kosong"]:
+        bawah, atas = k["pendapatan"], n["pendapatan_qty_kosong_maks"]
+        print(f"\n## Ketidakpastian: {n['qty_kosong']} baris qty kosong (WAJIB dilaporkan bersama angka resmi)")
+        print(f"- Qty aslinya tidak tercatat, jadi tidak ada yang bisa tahu angka pastinya. Aturan resmi: dibuang "
+              f"(angka konservatif, hanya penjualan yang terverifikasi).")
+        print(f"- Rentang pendapatan: {rp(bawah)} (dibuang, angka resmi) s.d. {rp(atas)} (jika semua qty kosong = "
+              f"{n['qty_maks']}, qty terbesar di data); selisih maks {(atas - bawah) / bawah * 100:.1f}%.")
+        print(f"- Rentang transaksi: {k['transaksi']} s.d. {n['transaksi_qty_kosong_1']}.")
+        grup = defaultdict(list)
+        for r in semua:
+            grup[r["cabang"]].append(r)
+        bulan_aktif = {g: len({r["bulan"] for r in grup[g]}) for g in grup}
+        min_ = {g: kpi(grup[g])["pendapatan"] / bulan_aktif[g] for g in grup}
+        max_ = {g: (kpi(grup[g])["pendapatan"] + n["ekstra_maks_per_cabang"].get(g, 0)) / bulan_aktif[g] for g in grup}
+        urut_min, urut_max = sorted(grup, key=lambda g: -min_[g]), sorted(grup, key=lambda g: -max_[g])
+        if urut_min == urut_max:
+            print(f"- ✅ Materialitas: urutan cabang per bulan aktif SAMA di kedua ujung rentang "
+                  f"({' > '.join(urut_min)}). Keputusan antar-cabang tidak berubah.")
+        else:
+            print(f"- ⚠ Materialitas: urutan cabang BERUBAH ({' > '.join(urut_min)} vs {' > '.join(urut_max)}). "
+                  f"Jangan ambil keputusan antar-cabang sebelum qty kosong dikonfirmasi ke POS/cabang.")
+        print("- Cara memastikan: rekonsiliasi ke sumber independen (laporan tutup kasir POS, mutasi QRIS/debit, "
+              "laporan GrabFood/GoFood). kopi.db BUKAN sumber independen (isinya sama dengan CSV).")
 
     if args.klaim:
         print("\n## Validasi klaim")
@@ -165,7 +221,12 @@ def mode_bersih(path, args):
                 continue
             klaim = float(val.replace("%", "")) / (100 if val.endswith("%") else 1)
             resmi = k[key]
-            ok = abs(klaim - resmi) <= TOLERANSI * max(abs(resmi), 1e-9)
+            if key in TOLERANSI:
+                ok = abs(klaim - resmi) <= TOLERANSI[key]
+            elif key == "jumlah_cabang":
+                ok = klaim == resmi
+            else:
+                ok = abs(klaim - resmi) <= TOLERANSI_DEFAULT * max(abs(resmi), 1e-9)
             catatan = "✅ cocok" if ok else f"❌ selisih {((klaim - resmi) / resmi * 100):+.1f}%"
             if not ok and key == "aov" and abs(klaim - aov_salah) <= 0.05 * aov_salah:
                 catatan += " — dihitung per item/baris, bukan per transaksi"
@@ -173,6 +234,13 @@ def mode_bersih(path, args):
                 catatan += " — dihitung per baris dari data mentah (per item + duplikat)"
             if not ok and key == "pendapatan" and mentah and abs(klaim - n["pendapatan_dengan_duplikat"]) <= 0.01 * klaim:
                 catatan += " — transaksi duplikat ikut terhitung"
+            if not ok and key == "pendapatan" and mentah and abs(klaim - n["pendapatan_qty_kosong_1"]) <= 0.0005 * klaim:
+                catatan += f"; {n['qty_kosong']} baris qty kosong diisi 1; aturan resmi: dibuang"
+            elif not ok and key == "pendapatan" and mentah and resmi < klaim <= n["pendapatan_qty_kosong_maks"]:
+                catatan += (f"; di dalam rentang ketidakpastian qty kosong, tapi bukan aturan resmi "
+                            f"(dibuang). Tanyakan asumsi apa yang dipakai")
+            if not ok and key == "transaksi" and mentah and klaim == n["transaksi_qty_kosong_1"]:
+                catatan += "; transaksi yang hanya berisi baris qty kosong ikut dihitung"
             if not ok and key == "jumlah_cabang" and klaim > resmi:
                 catatan += " — nama cabang belum dinormalisasi (1 cabang terpecah)"
             print(f"| {LABEL[key]} | {tampil(key, klaim)} | {tampil(key, resmi)} | {catatan} |")

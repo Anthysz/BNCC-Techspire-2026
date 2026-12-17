@@ -42,7 +42,6 @@ Hands-on tidak butuh Python atau Node.js — cukup agent dan browser.
 | `studi-kasus.pdf` | Studi kasus hands-on Sesi 6: Rapat Rencana 2027 Kopi Kawi |
 | `prompts/kartu-prompt.md` | Prompt siap salin per sesi |
 | `bonus/mcp-sqlite.md` | Bonus di rumah: agent bertanya langsung ke database lewat MCP |
-| `demo/hook-backup.html` | Dashboard cadangan untuk demo speaker |
 | `scripts/sync_skills.py` | Menyalin Skill ke semua folder agent (untuk pengelola) |
 | `vendor/` | Chart.js 4.4.7 (MIT) agar dashboard jalan offline |
 

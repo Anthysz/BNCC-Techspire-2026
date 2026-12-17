@@ -1,6 +1,6 @@
 ---
 name: kpi-validator
-description: Definisi KPI resmi Kopi Kawi + sanity check angka. Gunakan saat menghitung atau melaporkan KPI (pendapatan, jumlah transaksi, AOV, laba, margin), saat memvalidasi angka di dashboard/laporan/narasi, dan saat ditanya periode atau cabang yang mungkin tidak ada di data.
+description: Definisi KPI resmi Kopi Kawi + sanity check angka. Gunakan saat menghitung atau melaporkan KPI (pendapatan, jumlah transaksi, AOV, laba, margin), saat membandingkan cabang (mis. cabang terlemah/terbaik, cabang mana yang diprioritaskan), saat memvalidasi angka di dashboard/laporan/narasi, dan saat ditanya periode atau cabang yang mungkin tidak ada di data.
 ---
 
 # KPI Validator
@@ -37,6 +37,29 @@ Jika Python tidak tersedia, hitung dengan alat lain memakai definisi dan sanity 
 | Item per transaksi | Σ qty ÷ jumlah transaksi unik |
 | Jumlah cabang | jumlah cabang resmi di `data/cabang.csv` |
 
+## Aturan data bersih (resmi, jangan diganti asumsi sendiri)
+
+Dipakai saat menghitung dari data mentah `data/*.csv`. Agent yang berbeda bisa mengambil keputusan berbeda untuk kasus ini dan menghasilkan angka berbeda; aturan di bawah yang berlaku.
+
+| Kasus | Aturan resmi |
+|---|---|
+| Baris duplikat | Hapus hanya baris yang **persis sama** di semua kolom (bukan berdasarkan `id_transaksi` saja) |
+| `qty` kosong | **Buang barisnya** (angka konservatif: hanya penjualan yang terverifikasi). Jangan diisi 1 atau ditebak |
+| Nama cabang | Samakan dengan `data/cabang.csv` (`dinoyo `, `Dinoyo Mlg` → `Dinoyo`) |
+| Tanggal | Seragamkan ke `YYYY-MM-DD`; `15/03/2026` = 15 Maret; `15 Agu 2026` = Agustus |
+| `jam` / `metode_bayar` kosong | Baris tetap dipakai untuk KPI pendapatan |
+
+Sebutkan aturan ini di laporan setiap kali menghitung dari data mentah.
+
+## Laporkan asumsi dan ketidakpastian (wajib)
+
+Aturan di atas membuat angka **konsisten**, bukan pasti benar: qty yang tidak tercatat tetap tidak diketahui. Jangan sajikan angka seolah pasti.
+
+- Di samping angka resmi, tulis **berapa baris yang dibuang** dan **rentang dampaknya**. Ambil dari bagian "Ketidakpastian" di output script, contoh: *Pendapatan Rp 100.825.000 (resmi; 27 item tanpa qty dibuang, rentang Rp 100,8 jt s.d. Rp 102,5 jt).*
+- Sebutkan apakah ketidakpastian itu **mengubah keputusan** (baris "Materialitas" di output script). Jika urutan cabang berubah, jangan menyimpulkan antar-cabang sebelum dikonfirmasi.
+- Kepastian hanya didapat dari **sumber independen** (laporan tutup kasir POS, mutasi QRIS/debit, laporan GrabFood/GoFood), bukan dari data yang sama.
+- Setiap asumsi lain yang kamu ambil sendiri (di luar aturan di atas) wajib disebutkan beserta jumlah baris yang terdampak.
+
 ## Sanity check (semua wajib ✅)
 
 - Total pendapatan = jumlah pendapatan per cabang = jumlah per bulan.
@@ -50,8 +73,10 @@ Jika Python tidak tersedia, hitung dengan alat lain memakai definisi dan sanity 
 - **AOV ≈ harga satu minuman** (± Rp 24 rb) → dibagi jumlah baris/item; harus dibagi transaksi unik.
 - **Pendapatan ± 7% lebih besar** dari angka resmi → transaksi duplikat ikut terhitung.
 - **Lebih dari 5 cabang**, atau Dinoyo tampak kecil → nama cabang belum dinormalisasi (`dinoyo `, `Dinoyo Mlg`).
+- **Pendapatan ± 0,5% lebih besar** (Rp 101,4 jt, 2.300 transaksi) → baris `qty` kosong diisi 1; aturan resmi: dibuang.
+- **Pendapatan sedikit di atas angka resmi tapi masih di dalam rentang ketidakpastian** → agent memakai asumsi sendiri untuk qty kosong; tanyakan asumsinya, lalu pakai aturan resmi.
 - **Pendapatan terlalu kecil** → duplikat dibuang hanya berdasarkan `id_transaksi` (padahal 1 transaksi bisa banyak baris).
-- **Cabang baru tampak paling buruk** → bandingkan per bulan aktif, bukan total (lihat tanggal mulai data per cabang).
+- **Cabang baru tampak paling buruk** → bandingkan per bulan aktif, bukan total. Pakai tabel "Membandingkan cabang" di output script (Araya baru buka 6 Jun 2026).
 
 ## Pertanyaan di luar cakupan data
 
