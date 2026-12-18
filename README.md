@@ -34,7 +34,7 @@ Hands-on tidak butuh Python atau Node.js — cukup agent dan browser.
 |---|---|
 | `data/` | Data **mentah & kotor**: `transaksi.csv`, `produk.csv`, `cabang.csv`, dan `kopi.db` (SQLite, isi sama) |
 | `checkpoints/clean_data.csv` | Data bersih hasil Sesi 4 (`clean_data.js` = versi yang dibaca dashboard) |
-| `checkpoints/metrics.md` | KPI resmi & temuan awal hasil Sesi 5 |
+| `checkpoints/metrics.md` | KPI resmi hasil Sesi 5 |
 | `.agents/skills/` | Skill **`kpi-validator`** (definisi KPI + sanity check) dan **`dashboard-builder`** (template dashboard) |
 | `.github/skills/`, `.claude/skills/` | Salinan identik Skill untuk Copilot dan Claude Code |
 | `skills-zip/` | Skill dalam bentuk ZIP untuk diunggah ke Claude web |
