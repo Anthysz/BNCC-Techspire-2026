@@ -51,6 +51,14 @@ Tambahkan filter [bulan / cabang / kategori / kanal] supaya saya bisa membanding
 [apa yang ingin dibandingkan].
 ```
 
+**Opsional: ganti gaya tampilan** (setelah pertanyaanmu terjawab dan kuota masih ada)
+```
+Ubah tampilan dashboard/dashboard-[persona].html: [mis. tema terang, aksen biru, minimalis].
+Saya mengizinkan perubahan di luar CONFIG, tapi hanya CSS dan warna grafik.
+Jangan ubah data, rumus, atau mesin hitungnya.
+```
+Setelah itu, pastikan angka di KPI card masih sama seperti sebelumnya.
+
 **Jalur cadangan**
 
 | Kondisi | Lakukan |
@@ -76,7 +84,12 @@ Buat dashboard yang membantu menjawab pertanyaan itu: 3 KPI card, 2 grafik, 1 ta
 Dari dashboard/dashboard-[persona].html, buat draf cerita untuk [persona] dengan pola
 What → So What → Now What (maks. 2 kalimat per bagian). Validasi setiap angka dengan
 skill kpi-validator, lalu isi bagian "cerita" di CONFIG dashboard.
+Di jawabanmu, tandai setiap kalimat sebagai FAKTA (ada di data) atau DUGAAN (tidak ada
+di data). Jangan tulis labelnya di dashboard.
 ```
+- **FAKTA**: cek angkanya memang ada di dashboard.
+- **DUGAAN**: ubah kalimatnya supaya tidak terdengar pasti, mis. "pelanggan pergi karena antre" menjadi "perlu dicek apakah ada antrean".
+
 Tugasmu: cek apakah klaimnya benar-benar didukung angka. AI membuat draf, **kamu yang bertanggung jawab**.
 
 ---
