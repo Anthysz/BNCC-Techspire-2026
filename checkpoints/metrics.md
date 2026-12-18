@@ -83,4 +83,35 @@
 
 - Jam tersibuk (jumlah transaksi): 19:00 (241), 20:00 (224), 17:00 (178)
 - Transaksi per hari: Senin 348, Selasa 276, Rabu 329, Kamis 324, Jumat 318, Sabtu 354, Minggu 346
-- Kanal (porsi pendapatan): Dine-in 50,9%, Takeaway 23,5%, GoFood 13,7%, GrabFood 11,9%
+
+### Transaksi per jam
+
+| Jam | Transaksi |
+|---|---:|
+| 07:00 | 94 |
+| 08:00 | 110 |
+| 09:00 | 117 |
+| 10:00 | 142 |
+| 11:00 | 155 |
+| 12:00 | 135 |
+| 13:00 | 115 |
+| 14:00 | 101 |
+| 15:00 | 151 |
+| 16:00 | 174 |
+| 17:00 | 178 |
+| 18:00 | 165 |
+| 19:00 | 241 |
+| 20:00 | 224 |
+| 21:00 | 161 |
+| 22:00 | 7 |
+
+25 transaksi tidak punya catatan jam, jadi tidak masuk tabel ini.
+
+### Per kanal
+
+| Kanal | Pendapatan | Porsi | Transaksi |
+|---|---:|---:|---:|
+| Dine-in | Rp 51.314.000 | 50,9% | 1173 |
+| Takeaway | Rp 23.683.000 | 23,5% | 535 |
+| GoFood | Rp 13.789.000 | 13,7% | 316 |
+| GrabFood | Rp 12.039.000 | 11,9% | 271 |

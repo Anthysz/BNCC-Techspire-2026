@@ -63,8 +63,14 @@ Setelah itu, pastikan angka di KPI card masih sama seperti sebelumnya.
 
 | Kondisi | Lakukan |
 |---|---|
-| Antigravity error 403 / kuota habis / usia < 18 | **Claude web**: unggah `skills-zip/dashboard-builder.zip` (Settings → Capabilities → Skills), lalu di chat baru unggah `checkpoints/clean_data.csv` dan kirim prompt di bawah |
+| Antigravity error 403 / kuota habis (usia 18+) | **Claude web**: pasang 2 Skill dulu (langkah di bawah), lalu di chat baru unggah `checkpoints/clean_data.csv` dan kirim prompt Claude web |
+| Usia di bawah 18 | **GitHub Copilot** di VS Code: **File → Open Folder** (folder repo ini), buka Chat, pilih mode **Agent**, lalu pakai prompt Langkah 2 |
 | Tidak ada AI sama sekali | Buka `dashboard/contoh-owner.html` di text editor, ubah blok `CONFIG` sendiri (daftar pilihan ada di `.agents/skills/dashboard-builder/SKILL.md`) |
+
+Pasang Skill di Claude web (sekali saja):
+1. Di Settings → Capabilities, aktifkan **Code execution and file creation** (bisa juga bernama **Create and edit files**).
+2. Buka **Plugins** di sidebar ([claude.ai/plugins](https://claude.ai/plugins)) → **Add** → **Upload plugin** → pilih `skills-zip/dashboard-builder.zip`. Ulangi untuk `skills-zip/kpi-validator.zip`.
+3. Kalau sidebar masih bertuliskan **Customize**: Customize → Skills → **+** → **Create skill** → **Upload a skill**.
 
 Prompt Claude web:
 ```
@@ -87,6 +93,8 @@ skill kpi-validator, lalu isi bagian "cerita" di CONFIG dashboard.
 Di jawabanmu, tandai setiap kalimat sebagai FAKTA (ada di data) atau DUGAAN (tidak ada
 di data). Jangan tulis labelnya di dashboard.
 ```
+Claude web: lanjutkan di chat yang sama, dan ganti `dashboard/dashboard-[persona].html` dengan "dashboard yang tadi kamu buat".
+
 - **FAKTA**: cek angkanya memang ada di dashboard.
 - **DUGAAN**: ubah kalimatnya supaya tidak terdengar pasti, mis. "pelanggan pergi karena antre" menjadi "perlu dicek apakah ada antrean".
 

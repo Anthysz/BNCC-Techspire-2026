@@ -42,6 +42,7 @@ const CONFIG = {
 
 - `ukuran` grafik boleh array (mis. `["pendapatan", "laba_kotor"]`); format berbeda (Rp vs %) otomatis memakai sumbu kanan.
 - `seri`: dimensi kedua jadi beberapa garis/batang (mis. `dimensi: "bulan", seri: "cabang"`), `ukuran` tunggal.
+- `top_seri`: jumlah seri yang tampil, bawaan **6 terbesar**; sisanya tidak digambar. Untuk tren per produk (`seri: "produk"`) pakai `top_seri: 10` atau tambah filter `kategori`/`produk`, lalu sebutkan ke pengguna produk mana yang tidak tampil. Produk yang sedang naik bisa berada di luar 6 terbesar.
 - `top`: batasi jumlah kategori (mis. 10 produk teratas). Dimensi waktu (`bulan`, `tanggal`, `hari`, `jam`) otomatis urut kronologis; lainnya urut nilai terbesar.
 
 Permintaan di luar katalog (jenis grafik lain, data lain): jelaskan batas template ke pengguna dan tawarkan opsi terdekat dari katalog.

@@ -4,7 +4,7 @@
   .agents/skills/<nama>/   SUMBER UTAMA (Antigravity, OpenCode) — edit di sini saja
   .github/skills/<nama>/   salinan identik (GitHub Copilot)
   .claude/skills/<nama>/   salinan identik (Claude Code)
-  skills-zip/<nama>.zip    untuk diunggah di Claude web: Settings → Capabilities → Skills
+  skills-zip/<nama>.zip    untuk diunggah di Claude web: Plugins → Add → Upload plugin
 
 Jalankan setiap kali isi .agents/skills/ berubah:  python3 scripts/sync_skills.py
 """

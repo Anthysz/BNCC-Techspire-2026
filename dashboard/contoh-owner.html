@@ -226,9 +226,10 @@ const CONFIG = {
       const sumbu = kelompok(rows, g.dimensi, u, g.top).map((x) => x.kunci);
       const seri = kelompok(rows, g.seri, u, g.top_seri || 6).map((x) => x.kunci);
       labels = sumbu.map((k) => labelNilai(g.dimensi, k));
+      const kosong = ["aov", "margin", "item_per_transaksi"].includes(u) ? null : 0;   // rasio tanpa transaksi = tidak ada nilai, bukan 0
       datasets = seri.map((s, i) => {
         const peta = new Map(kelompok(rows.filter((r) => r[DIMENSI[g.seri]] === s), g.dimensi, u).map((x) => [x.kunci, x[u]]));
-        return { label: labelNilai(g.seri, s), data: sumbu.map((k) => peta.get(k) ?? 0), _fmt: UKURAN[u].fmt,
+        return { label: labelNilai(g.seri, s), data: sumbu.map((k) => peta.get(k) ?? kosong), _fmt: UKURAN[u].fmt,
                  backgroundColor: WARNA[i % WARNA.length], borderColor: WARNA[i % WARNA.length], tension: 0.25 };
       });
     } else {

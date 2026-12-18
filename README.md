@@ -10,7 +10,8 @@ Kamu akan memakai AI agent untuk mengolah data penjualan **Kopi Kawi** (jaringan
 
 1. **Unduh repo ini**: tombol hijau **Code → Download ZIP**, lalu ekstrak.
 2. **Buka terminal di folder hasil ekstrak**
-   - Windows: buka folder di File Explorer → klik kanan area kosong → **Open in Terminal**
+   - Pastikan folder yang dibuka langsung berisi `README.md` dan folder `data`. Di Windows, hasil ekstrak sering berupa folder di dalam folder; masuk ke folder yang paling dalam.
+   - Windows: buka folder di File Explorer → klik kanan area kosong → **Open in Terminal**. Kalau tidak ada (Windows 10): **Shift + klik kanan → Open PowerShell window here**
    - macOS: klik kanan folder di Finder → **Services → New Terminal at Folder**
    - Linux: klik kanan di folder → **Open in Terminal**
 3. **Jalankan agent**: ketik `agy` lalu Enter. Prompt siap salin ada di [`prompts/kartu-prompt.md`](prompts/kartu-prompt.md).
@@ -22,8 +23,8 @@ Hands-on tidak butuh Python atau Node.js — cukup agent dan browser.
 | Jalur | Untuk siapa | Cara |
 |---|---|---|
 | **A. Antigravity CLI (`agy`)** — utama | Login Gmail pribadi, usia 18+ | Jalankan `agy` di folder repo. Skill terbaca otomatis dari `.agents/skills/` (cek: `/skills`) |
-| **B. Claude web (gratis)** — cadangan | Antigravity error / kuota habis | Unggah `skills-zip/dashboard-builder.zip` di Settings → Capabilities → Skills, lalu unggah `checkpoints/clean_data.csv` di chat |
-| **C. GitHub Copilot (VS Code, agent mode)** | Sudah terbiasa VS Code | Buka folder repo di VS Code; Skill terbaca dari `.github/skills/` |
+| **B. Claude web (gratis)** — cadangan | Antigravity error / kuota habis | Unggah kedua ZIP di `skills-zip/` lewat menu **Plugins**, lalu unggah `checkpoints/clean_data.csv` di chat. Langkah lengkap: bagian *Jalur cadangan* di [`prompts/kartu-prompt.md`](prompts/kartu-prompt.md) |
+| **C. GitHub Copilot (VS Code, agent mode)** | Usia di bawah 18, atau sudah terbiasa VS Code | Buka folder repo di VS Code; Skill terbaca dari `.github/skills/` |
 | **D. Tanpa AI** | Semua jalur gagal | Buka `dashboard/contoh-owner.html` di text editor, ubah blok `CONFIG`, buka di browser |
 
 ⚠️ **Kuota Antigravity gratis sangat terbatas (mingguan).** Simpan untuk Sesi 6. Cek sisa kuota: `agy usage`.

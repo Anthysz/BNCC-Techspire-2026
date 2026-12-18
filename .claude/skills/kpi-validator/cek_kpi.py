@@ -277,6 +277,9 @@ def mode_mentah(path):
 
 
 def main():
+    for aliran in (sys.stdout, sys.stderr):   # Windows: konsol cp1252 tidak mengenal simbol seperti ⚠ dan ✅
+        if hasattr(aliran, "reconfigure"):
+            aliran.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="Hitung KPI resmi + sanity check (output agregat saja).")
     ap.add_argument("csv", nargs="?", default="checkpoints/clean_data.csv")
     ap.add_argument("--cabang")
