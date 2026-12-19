@@ -83,8 +83,9 @@ python3 scripts/sync_skills.py     # .agents/skills → .github/skills, .claude/
 1. persona yang dipilih
 2. keputusan (What → So What → Now What)
 3. bukti validasi kpi-validator.
-
+<br/>
 1. Owner
+
 ## What
 
 • [FAKTA] Untuk seluruh cabang selama Januari–November 2026, Dinoyo mencatat laba kotor kumulatif tertinggi sebesar Rp 19.564.500; narasi ini tetap saat filter diubah.
