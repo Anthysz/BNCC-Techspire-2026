@@ -77,3 +77,39 @@ Edit Skill hanya di `.agents/skills/`, lalu salin ke folder agent lain dan `skil
 ```bash
 python3 scripts/sync_skills.py     # .agents/skills → .github/skills, .claude/skills, skills-zip/
 ```
+
+# JAWABAN SOAL 
+
+1. persona yang dipilih
+2. keputusan (What → So What → Now What)
+3. bukti validasi kpi-validator.
+
+1. Owner
+## What
+
+• [FAKTA] Untuk seluruh cabang selama Januari–November 2026, Dinoyo mencatat laba kotor kumulatif tertinggi sebesar Rp 19.564.500; narasi ini tetap saat filter diubah.
+• [FAKTA] September mencatat laba kotor gabungan tertinggi sebesar Rp 8.259.500.
+
+## So What
+
+• [FAKTA] Margin kotor agregat bulanan berkisar 66,0%–66,9%, sehingga pergerakannya relatif sempit selama periode pengamatan.
+• [FAKTA] Angka resmi mengecualikan 27 baris dengan qty kosong; rentang skenario pendapatan total Rp 100.825.000–Rp 102.469.000 tidak mengubah urutan cabang berdasarkan pendapatan per bulan aktif, tetapi
+ bukan kepastian nilai aktual.
+
+## Now What
+
+• [DUGAAN—usulan] Usulkan Dinoyo sebagai kandidat prioritas dan Sawojajar sebagai kandidat evaluasi, lalu uji usulan tersebut dengan biaya operasional serta laba kotor per bulan aktif.
+• [DUGAAN—usulan] Bandingkan Araya menurut masa operasinya yang lebih pendek dan rekonsiliasi dengan laporan POS atau mutasi pembayaran sebelum menetapkan prioritas tahun mendatang.
+
+## Validasi Angka
+
+Validasi menggunakan cek_kpi.py dan fungsi agregasi resminya:
+
+| Klaim   | Angka resmi           | Status | Penyebab & perbaikan |
+| ------- | --------------------- | -------| -------------------- |
+| Periode | Januari–November 2026 |     ✅ | Sesuai cakupan     　|
+| Laba Dinoyo |Rp 19.564.500|✅|Tertinggi antar-cabang|
+| Laba September |Rp 8.259.500|✅|Tertinggi antar-bulan|
+| Rentang margin bulanan |66,0%–66,9%|✅|Rasio laba kotor terhadap pendapatan|
+| Baris qty kosong dikeluarkan |27|✅|Sesuai aturan resmi|
+| Skenario pendapatan |Rp 100.825.000–Rp 102.469.000|✅|Rentang skenario, bukan nilai aktual |
